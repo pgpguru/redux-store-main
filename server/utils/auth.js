@@ -1,6 +1,7 @@
 const jwt = require('jsonwebtoken');
 
-const secret = 'mysecretsshhhhh';
+// Set JWT_SECRET in the environment. The fallback is for local development only.
+const secret = process.env.JWT_SECRET || 'local-dev-only-secret';
 const expiration = '2h';
 
 module.exports = {

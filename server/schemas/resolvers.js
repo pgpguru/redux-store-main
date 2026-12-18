@@ -1,7 +1,8 @@
 const { AuthenticationError } = require('apollo-server-express');
 const { User, Product, Category, Order } = require('../models');
 const { signToken } = require('../utils/auth');
-const stripe = require('stripe')('sk_test_4eC39HqLyjWDarjtT1zdp7dc');
+// Set STRIPE_SECRET_KEY to a Stripe TEST secret key. Never commit a key here.
+const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);;
 
 const resolvers = {
   Query: {

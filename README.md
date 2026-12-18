@@ -1,117 +1,63 @@
-# 22 State Homework: Redux Store
+# Redux Store
 
-## Your Task
+This MERN e-commerce application sells example products with a Stripe checkout. It uses Redux to keep the global state of the cart.
 
-In this unit, you learned how to manage global state using React’s Context API. The Context API is quickly gaining traction as a worthy alternative or perhaps even successor to other libraries that manage global state in tandem with React, such as Flux or MobX. Nonetheless, the open source JavaScript library Redux remains the industry standard for managing complex state in a large-scale React application, and you’ll likely encounter it on the job.
+> **Context:** I made this project in 2021 as homework for the Columbia Engineering Full Stack Web Development Boot Camp (Unit 22). The boot camp supplied the assignment and some starter code. I do not maintain this project. For my current work, see [pgpguru.github.io](https://pgpguru.github.io/). In the assignment, I changed the state management from the React Context API to Redux.
 
-Your challenge this week is to refactor the e-commerce platform from [Activity 26](../01-Activities/26-Stu_Actions-Reducers/Unsolved) so that it uses [Redux](https://redux.js.org/). You won’t need to make sweeping changes to the code, but you will need to read through the Redux documentation on your own to find the information you need. Some guidelines have been provided in the Getting Started section to point you in the right direction. If you haven't yet, download the [e-commerce platform code from Activity 26](http://static.fullstack-bootcamp.com/fullstack-ground/unit-22/26-Stu_Actions-Reducers.zip).
+## Functions
 
-**On the Job**: Web developers frequently have to immerse themselves in a new technology to solve a problem, with only that tool’s documentation for help. They must sift through it to find the information that matches the specific problem they’re trying to solve. This assignment will allow you to practice a skill that you’ll use many times over the course of your career.
+- Shows products and filters them by category.
+- Adds products to a cart and keeps the cart in the browser (IndexedDB).
+- Sends the cart to a Stripe Checkout test page.
+- Shows the order history of the user after the user logs in.
 
-## User Story
+## Technology
 
-```md
-AS a senior engineer working on an e-commerce platform
-I WANT my platform to use Redux to manage global state instead of the Context API
-SO THAT my website's state management is taken out of the React ecosystem
-```
+| Part | Technology |
+| --- | --- |
+| Interface | React, Redux, Apollo Client |
+| API | GraphQL, Apollo Server, Express |
+| Database | MongoDB, Mongoose |
+| Payments | Stripe (test mode only) |
+| Login | JSON Web Token, bcrypt |
 
-## Acceptance Criteria
+## Install
 
-```md
-GIVEN an e-commerce platform that uses Redux to manage global state
-WHEN I review the app’s store
-THEN I find that the app uses a Redux store instead of the Context API
-WHEN I review the way the React front end accesses the store
-THEN I find that the app uses a Redux provider
-WHEN I review the way the app determines changes to its global state
-THEN I find that the app passes reducers to a Redux store instead of using the Context API
-WHEN I review the way the app extracts state data from the store
-THEN I find that the app uses Redux instead of the Context API
-WHEN I review the way the app dispatches actions
-THEN I find that the app uses Redux instead of the Context API
-```
+1. Install [Node.js](https://nodejs.org/) 16. This project uses packages from 2021. Later Node.js versions can show errors.
+2. Clone the repository:
+   ```bash
+   git clone https://github.com/pgpguru/redux-store-main.git
+   ```
+3. Go to the project folder:
+   ```bash
+   cd redux-store-main
+   ```
+4. Install the dependencies:
+   ```bash
+   npm install
+   ```
+5. Install [MongoDB Community Server](https://www.mongodb.com/try/download/community) and start it.
 
-## Mock-Up
+## Configure
 
-This section reviews the web application's general appearance and functionality.
+CAUTION: Use only Stripe **test** keys with this project. Do not put a live Stripe key in the code or in this repository.
 
-The following animation shows how a user can register using the Signup page and then navigate to the Products page:
+| Variable | Value |
+| --- | --- |
+| `JWT_SECRET` | A long random text that signs login tokens |
+| `STRIPE_SECRET_KEY` | Your Stripe **test** secret key, from the Stripe Dashboard (Developers > API keys). Checkout does not work without it. |
+| `MONGODB_URI` | The MongoDB connection string (optional on your computer) |
 
-![A user registers on the Signup page and then navigates to the Products page, which displays images and descriptions of products.](./Assets/22-state-homework-demo-01.gif)
+## Start the application
 
-The following animation shows how the user can select a category, choose a product, view details about it on the product page, and add and remove it from their shopping cart:
+1. Add the example products and the example user:
+   ```bash
+   npm run seed
+   ```
+2. Start the server and the client together:
+   ```bash
+   npm run develop
+   ```
+3. Open [http://localhost:3000](http://localhost:3000) in a web browser.
+4. To pay in checkout, use the Stripe test card `4242 4242 4242 4242`.
 
-![The user selects a category, chooses a product, views details about it on the product page, and adds it to and removes it from their shopping cart.](./Assets/22-state-homework-demo-02.gif)
-
-Finally, the user can check out by going to their shopping cart, as shown in the following animation:
-
-![The user checks out by going to their shopping cart.](./Assets/22-state-homework-demo-03.gif)
-
-## Getting Started
-
-For instructions to add Redux to your application, refer to the [Redux Fundamentals basic tutorial](https://redux.js.org/basics/basic-tutorial). Note that the documentation will refer to additional packages that you'll need to complete this implementation.
-
-Be sure to review ALL of the documentation, because there are newer methods that can make these tools much easier to implement. React has gone through several iterations; as such, some React-and-Redux tutorials will assume that you aren't using Hooks.
-
-**Important**: The homework requires a specific version `(>=7.0)` of `npm` in order to install peer dependencies like GraphQL when deploying to Heroku. By default, Heroku uses `npm 6.x`, which may cause some issues. Be sure to refer to the [Heroku Docs on Specifying an NPM Version](https://devcenter.heroku.com/articles/nodejs-support#specifying-an-npm-version) to ensure your `package.json` file is set up correctly, as shown in the following snippet:
-
-  ```json
-  {
-    "engines": {
-      "npm": "7.x"
-    }
-  }
-  ```
-
-## Grading Requirements
-
-This homework is graded based on the following criteria:
-
-### Technical Acceptance Criteria: 40%
-
-* Satisfies all of the preceding acceptance criteria plus the following:
-
-  * Retains all the functionality of the original application.
-
-  * Application must be deployed to Heroku.
-
-### Deployment: 32%
-
-* Application deployed at live URL.
-
-* Application loads with no errors.
-
-* Application GitHub URL submitted.
-
-* GitHub repository contains application code.
-
-### Application Quality: 15%
-
-* User experience is intuitive and easy to navigate.
-
-* User interface style is clean and polished.
-
-* Application resembles the mock-up functionality provided in the Challenge instructions.
-
-### Repository Quality: 13%
-
-* Repository has a unique name.
-
-* Repository follows best practices for file structure and naming conventions.
-
-* Repository follows best practices for class/id naming conventions, indentation, quality comments, etc.
-
-* Repository contains multiple descriptive commit messages.
-
-* Repository contains high-quality README file with description, screenshot, and link to the deployed application.
-
-## Review
-
-You are required to submit BOTH of the following for review:
-
-* The URL of the functional, deployed application.
-
-* The URL of the GitHub repository, with a unique name and a README describing the project.
-
-- - -
